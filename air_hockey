@@ -3,16 +3,25 @@ import pygame
 import math
 
 pygame.init()
+
 info = pygame.display.Info()
 L, H = info.current_w, info.current_h
 screen = pygame.display.set_mode((L, H), pygame.FULLSCREEN)
+
 running = True
 clock = pygame.time.Clock()
+font = pygame.font.SysFont("Arial", 50)
 
 RAYON_PALET = 20
 RAYON_MAILLET = 40
+BUT_LARGEUR = 200
+
 palet_pos = [L // 2, H // 2]
-palet_vit = [5, 5]
+palet_vit = [0, 0]
+
+score_joueur = 0
+score_ia = 0
+ia_pos = [L // 2, 50]
 
 while running:
     for event in pygame.event.get():
@@ -21,24 +30,47 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
+    pos_souris = pygame.mouse.get_pos()
+
+    if ia_pos[0] < palet_pos[0]: ia_pos[0] += 5
+    elif ia_pos[0] > palet_pos[0]: ia_pos[0] -= 5
     palet_pos[0] += palet_vit[0]
     palet_pos[1] += palet_vit[1]
+    palet_vit[0] *= 0.99
+    palet_vit[1] *= 0.99
     if palet_pos[0] <= RAYON_PALET or palet_pos[0] >= L - RAYON_PALET:
         palet_vit[0] *= -1
-    if palet_pos[1] <= RAYON_PALET or palet_pos[1] >= H - RAYON_PALET:
-        palet_vit[1] *= -1
-    pos_souris = pygame.mouse.get_pos()
-    dx = palet_pos[0] - pos_souris[0]
-    dy = palet_pos[1] - pos_souris[1]
-    distance = math.hypot(dx, dy)
-    if distance < RAYON_PALET + RAYON_MAILLET:
-        if distance == 0: distance = 0.1
-        palet_vit[0] = (dx / distance) * 10
-        palet_vit[1] = (dy / distance) * 10
+    if (palet_pos[0] < (L - BUT_LARGEUR) // 2 or palet_pos[0] > (L + BUT_LARGEUR) // 2):
+        if palet_pos[1] <= RAYON_PALET or palet_pos[1] >= H - RAYON_PALET:
+            palet_vit[1] *= -1
+    else:
+        if palet_pos[1] <= 0:
+            score_joueur += 1
+            palet_pos, palet_vit = [L//2, H//2], [0, 0]
+        elif palet_pos[1] >= H:
+            score_ia += 1
+            palet_pos, palet_vit = [L//2, H//2], [0, 0]
+    for m_pos in [pos_souris, ia_pos]:
+        dx = palet_pos[0] - m_pos[0]
+        dy = palet_pos[1] - m_pos[1]
+        dist = math.hypot(dx, dy)
+        if dist < RAYON_PALET + RAYON_MAILLET:
+            angle = math.atan2(dy, dx)
+            v = 15
+            palet_vit[0] = math.cos(angle) * v
+            palet_vit[1] = math.sin(angle) * v
     screen.fill((30, 30, 30))
+
+    pygame.draw.rect(screen, (200, 0, 0), ((L-BUT_LARGEUR)//2, 0, BUT_LARGEUR, 10))
+    pygame.draw.rect(screen, (0, 200, 0), ((L-BUT_LARGEUR)//2, H-10, BUT_LARGEUR, 10))
     pygame.draw.line(screen, (100, 100, 100), (0, H//2), (L, H//2), 2)
+
+    img_score = font.render(f"{score_ia} - {score_joueur}", True, (255, 255, 255))
+    screen.blit(img_score, (20, H//2 - 25))
+
     pygame.draw.circle(screen, (255, 255, 255), (int(palet_pos[0]), int(palet_pos[1])), RAYON_PALET)
-    pygame.draw.circle(screen, (0, 255, 0), pos_souris, RAYON_MAILLET)
+    pygame.draw.circle(screen, (200, 0, 0), (int(ia_pos[0]), int(palet_pos[1])), RAYON_MAILLET)
+    pygame.draw.circle(screen, (0, 200, 0), pos_souris, RAYON_MAILLET)
     pygame.display.flip()
     clock.tick(60)
 pygame.quit()
