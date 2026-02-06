@@ -1,4 +1,5 @@
 import sys
+import random
 import pygame
 
 # =====================
@@ -27,9 +28,14 @@ class Game:
         self.score = 0
         self.running = True
         
+        # Timer
+        self.elapsed_time = 0
+        
         # UI Elements
         self.play_button = pygame.Rect(0, 0, 200, 60)
+        self.play_button_base = self.play_button.copy()
         self.play_button.center = (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)
+        self.play_button_base.center = self.play_button.center
         self.font = pygame.font.Font(None, 48)
         
         # Load background
@@ -47,7 +53,21 @@ class Game:
                 self.running = False
 
     def update(self, dt):
-        pass
+        self.elapsed_time += dt
+        
+        # Tremblement du bouton après 11s pendant 3s
+        if self.elapsed_time >= 11.0:
+            time_since_start = self.elapsed_time - 11.0
+            if time_since_start < 3.0:
+                # Amplitude augmente progressivement de 0 à 15 pixels
+                amplitude = (time_since_start / 3.0) * 15
+                offset_x = random.randint(-int(amplitude), int(amplitude))
+                offset_y = random.randint(-int(amplitude), int(amplitude))
+                self.play_button.x = self.play_button_base.x + offset_x
+                self.play_button.y = self.play_button_base.y + offset_y
+            else:
+                self.play_button.x = self.play_button_base.x
+                self.play_button.y = self.play_button_base.y
 
     def render(self):
         self.screen.blit(self.bg, (0, 0))
