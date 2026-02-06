@@ -4,7 +4,13 @@ import tkinter as tk
 from random import randint
 from turtle import screensize
 from screeninfo import get_monitors
-# --- Fenêtre ---
+
+#####################################################################
+
+#                             WINDOW
+
+#####################################################################
+
 if randint(1, 10) == 5:
     screen_size = screensize()
     x = randint(0, screen_size[0])
@@ -19,7 +25,12 @@ root.geometry(f"590x787+{x}+{y}")
 root.configure(bg="black")
 root.resizable(False, False)
 
-# --- Chargement des images ---
+#####################################################################
+
+#                             PHOTOS
+
+#####################################################################
+
 image_files = [
     "games/qq/1.png",
     "games/qq/2.png",
