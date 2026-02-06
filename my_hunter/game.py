@@ -1,5 +1,4 @@
 import sys
-import random
 import pygame
 
 # =====================
@@ -9,28 +8,10 @@ WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 FPS = 60
 
-BUG_RADIUS = 28
-BUG_COLOR = (220, 60, 60)
 FEATURE_SIZE = (180, 60)
 FEATURE_COLOR = (50, 200, 130)
-BACKGROUND = (25, 25, 35)
 
 TITLE = "my_hunter - it's not a bug, it's a feature"
-
-# =====================
-# Helpers
-# =====================
-
-def create_bug():
-    x = random.randint(BUG_RADIUS, WINDOW_WIDTH - BUG_RADIUS)
-    y = random.randint(BUG_RADIUS, WINDOW_HEIGHT - BUG_RADIUS)
-    vx = random.choice([-1, 1]) * random.uniform(160, 260)
-    vy = random.choice([-1, 1]) * random.uniform(120, 220)
-    return pygame.Vector2(x, y), pygame.Vector2(vx, vy)
-
-
-def point_in_circle(point, center, radius):
-    return (point - center).length_squared() <= radius * radius
 
 # =====================
 # Game
@@ -45,6 +26,20 @@ class Game:
 
         self.score = 0
         self.running = True
+        
+        # UI Elements
+        self.play_button = pygame.Rect(0, 0, 200, 60)
+        self.play_button.center = (WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)
+        self.font = pygame.font.Font(None, 48)
+        
+        # Load background
+        self.bg = pygame.image.load("assets/images/arakis_epitech.png")
+        self.bg = pygame.transform.scale(self.bg, (WINDOW_WIDTH, WINDOW_HEIGHT))
+        
+        # Load and play music
+        pygame.mixer.music.load("assets/musics/Spear_of_Justice.mp3")
+        pygame.mixer.music.set_volume(0.5)
+        pygame.mixer.music.play(-1)
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -55,7 +50,11 @@ class Game:
         pass
 
     def render(self):
-        self.screen.fill(BACKGROUND)
+        self.screen.blit(self.bg, (0, 0))
+        pygame.draw.rect(self.screen, FEATURE_COLOR, self.play_button, border_radius=8)
+        text = self.font.render("PLAY", True, (255, 255, 255))
+        text_rect = text.get_rect(center=self.play_button.center)
+        self.screen.blit(text, text_rect)
         pygame.display.flip()
 
     def run(self):
