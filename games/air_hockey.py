@@ -97,7 +97,7 @@ while running:
 
         if score_joueur >= 7 or score_ia >= 7: game_over = True
 
-    screen.fill(GRIS)
+    screen.fill(000)
     if randint(0, 20) == 0:
         glitches_module.pgme_glitch(screen, L, H, glitches)
 
