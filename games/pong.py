@@ -13,23 +13,6 @@ import pygame
 import library.screen_glitchs
 import time
 
-
-class FPSCounter:
-    def __init__(self, canvas):
-        self.canvas = canvas
-        self.last_time = time.time()
-        self.fps_text = self.canvas.create_text(
-            10, 10, anchor="nw", text="FPS: 0", fill="white", font=("Arial", 14)
-        )
-
-    def update(self):
-        current_time = time.time()
-        delta = current_time - self.last_time
-        self.last_time = current_time
-        if delta > 0:
-            fps = int(1 / delta)
-            self.canvas.itemconfig(self.fps_text, text=f"FPS: {fps}")
-
 #####################################################################
 
 #                             WINDOW
@@ -80,7 +63,6 @@ score_J2 = 0
 txt_score1 = background.create_text(194, 188, text = score_J1, font="LiberationSansNarrow 30", fill="white")
 txt_score2 = background.create_text(580, 188, text = score_J2, font="LiberationSansNarrow 30", fill="white")
 background.pack()
-fps_counter = FPSCounter(background)
 vitesse_hz = 3
 vitesse_vt = 0
 
@@ -235,7 +217,6 @@ def update_ball_positions():
         vitesse_hz = -3 if vitesse_hz < 0 else 3
     background.coords(ball, coords_b[0], coords_b[1], coords_b[0] + b_width, coords_b[1] + b_height)
     if score_J1 != 15 and score_J2 != 15:
-        fps_counter.update()
         window.after(7, update_ball_positions)
 
 def random_glitch():
