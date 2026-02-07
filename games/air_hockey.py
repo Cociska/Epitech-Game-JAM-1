@@ -6,9 +6,21 @@ import library.screen_glitchs as glitches_module
 
 pygame.init()
 
-L, H = 800, 600
-screen = pygame.display.set_mode((L, H))
-pygame.display.set_caption("Air Hockey")
+info = pygame.display.Info()
+SCREEN_W, SCREEN_H = info.current_w, info.current_h
+screen = pygame.display.set_mode((SCREEN_W, SCREEN_H), pygame.FULLSCREEN)
+
+L, H = 800, 800
+game_surface = pygame.Surface((L, H))
+
+def get_scaled_pos(pos):
+    scale = min(SCREEN_W / L, SCREEN_H / H)
+    new_w, new_h = L * scale, H * scale
+    offset_x = (SCREEN_W - new_w) / 2
+    offset_y = (SCREEN_H - new_h) / 2
+    x = (pos[0] - offset_x) / scale
+    y = (pos[1] - offset_y) / scale
+    return [x, y]
 
 RAYON_PALET = 15
 RAYON_MAILLET = 30
@@ -16,7 +28,6 @@ BUT_LARGEUR = 180
 BLANC = (255, 255, 255)
 ROUGE = (200, 50, 50)
 VERT = (50, 200, 50)
-GRIS = (40, 44, 52)
 
 try:
     img_joueur = pygame.image.load("games/air_hockey/jeremy.jpg").convert_alpha()
@@ -60,7 +71,8 @@ while running:
                 palet_pos, palet_vit = [L//2, H//2], [0, 0]
 
     if not game_over:
-        pos_souris = list(pygame.mouse.get_pos())
+        m_pos = pygame.mouse.get_pos()
+        pos_souris = get_scaled_pos(m_pos)
         pos_souris[0] = max(RAYON_MAILLET, min(L - RAYON_MAILLET, pos_souris[0]))
         pos_souris[1] = max(H // 2 + RAYON_MAILLET, min(H - RAYON_MAILLET, pos_souris[1]))
 
@@ -95,47 +107,52 @@ while running:
             elif palet_pos[1] >= H - RAYON_PALET:
                 palet_pos[1], palet_vit[1] = H - RAYON_PALET, palet_vit[1] * -1
 
-        for m_pos in [pos_souris, ia_pos]:
-            dx, dy = palet_pos[0] - m_pos[0], palet_pos[1] - m_pos[1]
+        for m_p in [pos_souris, ia_pos]:
+            dx, dy = palet_pos[0] - m_p[0], palet_pos[1] - m_p[1]
             dist = math.hypot(dx, dy)
             if dist < RAYON_PALET + RAYON_MAILLET:
                 angle = math.atan2(dy, dx)
                 palet_vit = [math.cos(angle) * 15, math.sin(angle) * 15]
-                palet_pos = [m_pos[0] + (RAYON_PALET + RAYON_MAILLET + 1) * math.cos(angle),
-                             m_pos[1] + (RAYON_PALET + RAYON_MAILLET + 1) * math.sin(angle)]
+                palet_pos = [m_p[0] + (RAYON_PALET + RAYON_MAILLET + 1) * math.cos(angle),
+                             m_p[1] + (RAYON_PALET + RAYON_MAILLET + 1) * math.sin(angle)]
 
         if score_joueur >= 7 or score_ia >= 7: game_over = True
 
-    screen.fill((0, 0, 0))
+    game_surface.fill((0, 0, 0))
     if randint(0, 20) == 0:
-        glitches_module.pgme_glitch(screen, L, H, glitches)
+        glitches_module.pgme_glitch(game_surface, L, H, glitches)
 
     now = pygame.time.get_ticks()
     for g in glitches[:]:
         if len(g) == 3:
             rect, color, end_time = g
             if now > end_time: glitches.remove(g)
-            else: pygame.draw.rect(screen, color, rect)
+            else: pygame.draw.rect(game_surface, color, rect)
         else:
-            x1, y, x2, y, color, end_time = g
+            x1, y1, x2, y2, color, end_time = g
             if now > end_time: glitches.remove(g)
-            else: pygame.draw.line(screen, color, (x1, y), (x2, y))
+            else: pygame.draw.line(game_surface, color, (x1, y1), (x2, y2))
 
-    pygame.draw.rect(screen, ROUGE, ((L-BUT_LARGEUR)//2, 0, BUT_LARGEUR, 5))
-    pygame.draw.rect(screen, VERT, ((L-BUT_LARGEUR)//2, H-5, BUT_LARGEUR, 5))
-    pygame.draw.line(screen, (80, 80, 80), (0, H//2), (L, H//2), 2)
-    screen.blit(font.render(f"{score_ia}  -  {score_joueur}", True, (150, 150, 150)), (20, H // 2 - 20))
+    pygame.draw.rect(game_surface, ROUGE, ((L-BUT_LARGEUR)//2, 0, BUT_LARGEUR, 5))
+    pygame.draw.rect(game_surface, VERT, ((L-BUT_LARGEUR)//2, H-5, BUT_LARGEUR, 5))
+    pygame.draw.line(game_surface, (80, 80, 80), (0, H//2), (L, H//2), 2)
+    game_surface.blit(font.render(f"{score_ia}  -  {score_joueur}", True, (150, 150, 150)), (20, H // 2 - 20))
 
     if not game_over:
-        pygame.draw.circle(screen, BLANC, (int(palet_pos[0]), int(palet_pos[1])), RAYON_PALET)
-        screen.blit(img_ia, (int(ia_pos[0]) - RAYON_MAILLET, int(ia_pos[1]) - RAYON_MAILLET))
-        screen.blit(img_joueur, (int(pos_souris[0]) - RAYON_MAILLET, int(pos_souris[1]) - RAYON_MAILLET))
+        pygame.draw.circle(game_surface, BLANC, (int(palet_pos[0]), int(palet_pos[1])), RAYON_PALET)
+        game_surface.blit(img_ia, (int(ia_pos[0]) - RAYON_MAILLET, int(ia_pos[1]) - RAYON_MAILLET))
+        game_surface.blit(img_joueur, (int(pos_souris[0]) - RAYON_MAILLET, int(pos_souris[1]) - RAYON_MAILLET))
     else:
         txt = big_font.render("GAGNE !" if score_joueur >= 7 else "PERDU...", True, VERT if score_joueur >= 7 else ROUGE)
-        screen.blit(txt, (L//2 - txt.get_width()//2, H//2 - 100))
+        game_surface.blit(txt, (L//2 - txt.get_width()//2, H//2 - 100))
         retry = font.render("ESPACE POUR RECOMMENCER", True, BLANC)
-        screen.blit(retry, (L//2 - retry.get_width()//2, H//2 + 20))
+        game_surface.blit(retry, (L//2 - retry.get_width()//2, H//2 + 20))
 
+    screen.fill((20, 20, 20))
+    scale = min(SCREEN_W / L, SCREEN_H / H)
+    scaled_surface = pygame.transform.smoothscale(game_surface, (int(L * scale), int(H * scale)))
+    screen.blit(scaled_surface, ((SCREEN_W - L * scale) // 2, (SCREEN_H - H * scale) // 2))
+    
     pygame.display.flip()
     clock.tick(60)
     random_vec()
