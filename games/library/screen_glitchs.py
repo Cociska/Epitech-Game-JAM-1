@@ -11,8 +11,8 @@ COLORS = [
 def screen_glitch(WIDTH, HEIGHT, canvas, root):
     bug_type = random.randint(0, 2)
     if bug_type == 0:
-        x = random.randint(0, WIDTH)
-        y = random.randint(0, HEIGHT)
+        x = random.randint(1, WIDTH)
+        y = random.randint(1, HEIGHT)
         size = random.randint(1, 4)
         item = canvas.create_rectangle(
             x, y, x + size, y + size,
@@ -31,6 +31,7 @@ def screen_glitch(WIDTH, HEIGHT, canvas, root):
         canvas.configure(bg=random.choice(["#000000", "#050505"]))
         root.after(80, lambda: canvas.configure(bg="black"))
         item = None
+        return
     if item:
         root.after(random.randint(40, 120), lambda: canvas.delete(item))
     root.after(random.randint(800, 4000), screen_glitch, WIDTH, HEIGHT, canvas, root)
