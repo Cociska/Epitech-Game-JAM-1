@@ -19,8 +19,8 @@ VERT = (50, 200, 50)
 GRIS = (40, 44, 52)
 
 try:
-    img_joueur = pygame.image.load("air_hockey/jeremy.jpg").convert_alpha()
-    img_ia = pygame.image.load("air_hockey/paul.jpg").convert_alpha()
+    img_joueur = pygame.image.load("games/air_hockey/jeremy.jpg").convert_alpha()
+    img_ia = pygame.image.load("games/air_hockey/paul.jpg").convert_alpha()
     img_joueur = pygame.transform.scale(img_joueur, (RAYON_MAILLET * 2, RAYON_MAILLET * 2))
     img_ia = pygame.transform.scale(img_ia, (RAYON_MAILLET * 2, RAYON_MAILLET * 2))
 except:
