@@ -55,7 +55,7 @@ glitches = []
 
 def random_vec():
     global palet_vit
-    if randint(1, 3000) == 1:
+    if randint(1, 500) == 1:
         palet_vit[0] = randint(-25, 25)
         palet_vit[1] = randint(-25, 25)
 
