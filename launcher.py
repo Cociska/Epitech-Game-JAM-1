@@ -35,7 +35,6 @@ def run_air_hokey_loop(queue):
     from games.air_hockey import game_loop
     result = game_loop()
     queue.put(result)
-    print(result)
 
 def main():
     last_game = None

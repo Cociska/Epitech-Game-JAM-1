@@ -167,7 +167,7 @@ def game_loop():
         pygame.draw.rect(game_surface, ROUGE, ((L-BUT_LARGEUR)//2, 0, BUT_LARGEUR, 5))
         pygame.draw.rect(game_surface, VERT, ((L-BUT_LARGEUR)//2, H-5, BUT_LARGEUR, 5))
         pygame.draw.line(game_surface, (80, 80, 80), (0, H//2), (L, H//2), 2)
-        game_surface.blit(font.render(f"{score_ia}  -  {score_joueur}", True, (150, 150, 150)), (20, H // 2 - 20))
+        game_surface.blit(font.render(f"{score_joueur}  -  {score_ia}", True, (150, 150, 150)), (20, H // 2 - 20))
 
         if not game_over:
             pygame.draw.circle(game_surface, BLANC, (int(palet_pos[0]), int(palet_pos[1])), RAYON_PALET)
