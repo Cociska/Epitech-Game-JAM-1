@@ -3,7 +3,7 @@ import random
 
 import pygame
 
-from constants import (
+from games.my_hunter.constants import (
     FLOWEY_FRAME_DURATION,
     FLOWEY_FRAME_HEIGHT,
     FLOWEY_FRAME_SPACING,

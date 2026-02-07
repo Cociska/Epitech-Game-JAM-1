@@ -2,7 +2,7 @@ import random
 
 import pygame
 
-from constants import (
+from games.my_hunter.constants import (
     GAME_OVER_DELAY,
     GAME_OVER_DISPLAY,
     GAME_OVER_EXIT_DELAY,
@@ -15,7 +15,7 @@ from constants import (
     ROUND2_SPEED_VARIATION,
     SANS_TALK_DELAY,
 )
-from entities import Mouse
+from games.my_hunter.entities import Mouse
 
 
 class MouseManager:

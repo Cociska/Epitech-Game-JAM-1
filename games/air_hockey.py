@@ -2,7 +2,7 @@
 import pygame
 import math
 from random import randint
-import library.screen_glitchs as glitches_module
+import games.library.screen_glitchs as glitches_module
 
 pygame.init()
 
@@ -59,7 +59,7 @@ def random_vec():
         palet_vit[0] = randint(-25, 25)
         palet_vit[1] = randint(-25, 25)
 
-while running:
+def game_loop():
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -156,5 +156,6 @@ while running:
     pygame.display.flip()
     clock.tick(60)
     random_vec()
+    return score_joueur * 100
 
 pygame.quit()

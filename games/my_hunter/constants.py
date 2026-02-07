@@ -66,19 +66,19 @@ SQUEAK_VOLUME = 0.25
 DAMAGE_VOLUME = 0.4
 HITFLOWEY_VOLUME = 0.5
 
-MUSIC_PATH = "assets/musics/Spear_of_Justice.mp3"
-MUSIC_ROUND2_PATH = "assets/musics/undertale-megalovania.mp3"
-SOUND_SQUEAK_PATH = "assets/sounds/sqek.mp3"
-SOUND_DAMAGE_PATH = "assets/sounds/undertale-damage-taken.mp3"
-SOUND_FLOWEY_HIT_PATH = "assets/sounds/floweyhitsound.mp3"
-SOUND_FLOWEY_LAUGH_PATH = "assets/sounds/laught.mp3"
-SOUND_SANS_TALKING_PATH = "assets/sounds/just-sans-talking.mp3"
+MUSIC_PATH = "games/my_hunter/assets/musics/Spear_of_Justice.mp3"
+MUSIC_ROUND2_PATH = "games/my_hunter/assets/musics/undertale-megalovania.mp3"
+SOUND_SQUEAK_PATH = "games/my_hunter/assets/sounds/sqek.mp3"
+SOUND_DAMAGE_PATH = "games/my_hunter/assets/sounds/undertale-damage-taken.mp3"
+SOUND_FLOWEY_HIT_PATH = "games/my_hunter/assets/sounds/floweyhitsound.mp3"
+SOUND_FLOWEY_LAUGH_PATH = "games/my_hunter/assets/sounds/laught.mp3"
+SOUND_SANS_TALKING_PATH = "games/my_hunter/assets/sounds/just-sans-talking.mp3"
 
-SPRITE_BACKGROUND_PATH = "assets/images/arakis_epitech.png"
-SPRITE_MOUSE_SHEET_PATH = "assets/images/mouse_sprite.png"
-SPRITE_FLOWEY_PATH = "assets/images/flower_undertale.png"
-SPRITE_GAMEOVER_PATH = "assets/images/game_over.png"
-SPRITE_HEARTS_PATH = "assets/images/flower_undertale.png"
+SPRITE_BACKGROUND_PATH = "games/my_hunter/assets/images/arakis_epitech.png"
+SPRITE_MOUSE_SHEET_PATH = "games/my_hunter/assets/images/mouse_sprite.png"
+SPRITE_FLOWEY_PATH = "games/my_hunter/assets/images/flower_undertale.png"
+SPRITE_GAMEOVER_PATH = "games/my_hunter/assets/images/game_over.png"
+SPRITE_HEARTS_PATH = "games/my_hunter/assets/images/flower_undertale.png"
 
 MOUSE_PHASE1_COORDS = [(98, 1582, 193, 1782), (98, 1092, 193, 1305), (98, 598, 193, 787)]
 MOUSE_PHASE2_COORDS = [(118, 1822, 348, 1916), (118, 1327, 345, 1417), (149, 816, 349, 917)]

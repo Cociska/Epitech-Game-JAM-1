@@ -11,29 +11,6 @@ import time
 import multiprocessing
 multiprocessing.set_start_method('spawn', force=True)
 
-ROOT = os.path.dirname(__file__)
-GAMES_DIR = os.path.join(ROOT, 'games')
-
-def is_game_file(path):
-    name = os.path.basename(path)
-    if name.startswith('__'):
-        return False
-    if not name.endswith('.py'):
-        return False
-    return True
-
-def detect_backend(path):
-    try:
-        with open(path, 'r', encoding='utf-8') as f:
-            head = ''.join([next(f) for _ in range(30)])
-    except Exception:
-        return 'unknown'
-    if 'Tk()' in head or 'from tkinter' in head or 'import tkinter' in head:
-        return 'tkinter'
-    if 'import pygame' in head or 'from pygame' in head:
-        return 'pygame'
-    return 'unknown'
-
 def run_pong_loop(queue):
     from games.pong import game_loop
     result = game_loop()
@@ -44,13 +21,43 @@ def run_basket_loop(queue):
     result = game_loop()
     queue.put(result)
 
+def run_easy_hunter_loop(queue):
+    from games.my_hunter.main import game_loop
+    result = game_loop("start")
+    queue.put(result)
+
+def run_hard_hunter_loop(queue):
+    from games.my_hunter.main import game_loop
+    result = game_loop("end")
+    queue.put(result)
+
+def run_air_hokey_loop(queue):
+    from games.air_hockey import game_loop
+    result = game_loop()
+    queue.put(result)
+
 def main():
     last_game = None
     score = 0
-    g = [run_pong_loop, run_basket_loop]
-    if not g:
-        print('No games found in', GAMES_DIR)
-        return
+    queue = multiprocessing.Queue()
+    p = multiprocessing.Process(target=run_easy_hunter_loop, args=(queue,), name="game_loop")
+    p.start()
+        
+    duration = random.randint(45, 90) - score / 300
+    elapsed = 0
+    while p.is_alive():
+        time.sleep(1)
+        elapsed += 1
+        if elapsed == duration:
+            break
+
+    if p.is_alive():
+        p.terminate()
+        p.join()
+    if not queue.empty():
+        score += queue.get()
+    print(score)
+    g = [run_pong_loop, run_basket_loop, run_air_hokey_loop, run_hard_hunter_loop]
     for _ in range(4):
         sel = random.choice(g)
         g.remove(sel)
@@ -60,7 +67,7 @@ def main():
         p = multiprocessing.Process(target=sel, args=(queue,), name="game_loop")
         p.start()
         
-        duration = random.randint(45, 90) - score / 300
+        duration = random.randint(45, 90)
         elapsed = 0
         while p.is_alive():
             time.sleep(1)
@@ -74,6 +81,7 @@ def main():
         # Get the result from the queue
         if not queue.empty():
             score += queue.get()
+        print(score)
         
     print(f'End score: {score}')
 

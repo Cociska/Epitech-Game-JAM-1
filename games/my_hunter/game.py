@@ -3,8 +3,8 @@ import sys
 
 import pygame
 
-from audio import SoundGenerator, load_sound
-from constants import (
+from games.my_hunter.audio import SoundGenerator, load_sound
+from games.my_hunter.constants import (
     DARKENING_DURATION,
     DAMAGE_VOLUME,
     EXPLOSION_PARTICLES,
@@ -42,13 +42,14 @@ from constants import (
     WINDOW_HEIGHT,
     WINDOW_WIDTH,
 )
-from entities import Flowey, ParticleSystem
-from managers import MouseManager, RoundManager
-from renderer import Renderer
-from text import AnimatedText
+from games.my_hunter.entities import Flowey, ParticleSystem
+from games.my_hunter.managers import MouseManager, RoundManager
+from games.my_hunter.renderer import Renderer
+from games.my_hunter.text import AnimatedText
 
 
 class Game:
+    score = 0
     def __init__(self, loop_kind=LoopKind.FULL):
         pygame.init()
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -332,4 +333,4 @@ class Game:
             self.update(dt)
             self.render()
         pygame.quit()
-        sys.exit(0)
+        return Game.score * 10

@@ -1,17 +1,17 @@
-from constants import DEFAULT_LOOP, LoopKind
-from game import Game
+from games.my_hunter.constants import LoopKind
+from games.my_hunter.game import Game
 
 
 def game_loop_start():
-    Game(LoopKind.START).run()
+    return Game(LoopKind.START).run()
 
 
 def game_loop_end():
-    Game(LoopKind.END).run()
+    return Game(LoopKind.END).run()
 
 
 def game_loop_full():
-    Game(LoopKind.FULL).run()
+    return Game(LoopKind.FULL).run()
 
 
 def game_loop(loop_kind):
@@ -30,12 +30,7 @@ def game_loop(loop_kind):
     if choice == LoopKind.END:
         return game_loop_end()
     return game_loop_full()
-
-
-def main():
+    
+if __name__ == '__main__':
     # Choisis ici: ""start"", ""end"", ""full""
     game_loop("end")
-
-
-if __name__ == '__main__':
-    main()

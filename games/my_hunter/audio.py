@@ -3,7 +3,7 @@ import math
 
 import pygame
 
-from constants import DAMAGE_VOLUME, SQUEAK_VOLUME
+from games.my_hunter.constants import DAMAGE_VOLUME, SQUEAK_VOLUME
 
 
 class SoundGenerator:

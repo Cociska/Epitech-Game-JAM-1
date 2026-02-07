@@ -1,6 +1,6 @@
 import pygame
 
-from constants import (
+from games.my_hunter.constants import (
     BLACK,
     FEATURE_COLOR,
     PARTICLE_SIZE,
