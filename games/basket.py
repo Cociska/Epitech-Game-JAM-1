@@ -198,7 +198,6 @@ class Game:
         if (self.hoop.rim_left[0] < self.ball.x < self.hoop.rim_right[0]) and \
            (prev_ball_y < rim_y and self.ball.y >= rim_y):
                self.score += 1
-               print(f"Score! Total: {self.score}")
 
     def draw(self):
 
@@ -241,9 +240,10 @@ class Game:
 
         pygame.display.flip()
 
-def main():
+def game_loop():
     game = Game()
     game.run()
+    return Game.score * 50;
 
 if __name__ == "__main__":
-    main()
+    game_loop()

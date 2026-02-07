@@ -34,30 +34,33 @@ def detect_backend(path):
         return 'pygame'
     return 'unknown'
 
-def run_game_loop(queue):
-    """Worker function to run game_loop and return result"""
+def run_pong_loop(queue):
     from games.pong import game_loop
+    result = game_loop()
+    queue.put(result)
+
+def run_basket_loop(queue):
+    from games.basket import game_loop
     result = game_loop()
     queue.put(result)
 
 def main():
     last_game = None
     score = 0
-    g = [run_game_loop, run_game_loop, run_game_loop]
+    g = [run_pong_loop, run_basket_loop]
     if not g:
         print('No games found in', GAMES_DIR)
         return
-    for _ in range(3):
+    for _ in range(4):
         sel = random.choice(g)
-        while sel == last_game:
-            sel = random.choice(g)
-        
+        g.remove(sel)
+
         # Use a Queue to communicate back from subprocess
         queue = multiprocessing.Queue()
         p = multiprocessing.Process(target=sel, args=(queue,), name="game_loop")
         p.start()
         
-        duration = random.randint(45, 90)
+        duration = random.randint(45, 90) - score / 300
         elapsed = 0
         while p.is_alive():
             time.sleep(1)
