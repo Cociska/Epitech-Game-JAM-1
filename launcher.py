@@ -8,7 +8,6 @@ import subprocess
 import sys
 import random
 import time
-import games.library.play_vid
 
 ROOT = os.path.dirname(__file__)
 GAMES_DIR = os.path.join(ROOT, 'games')
@@ -76,7 +75,6 @@ def main():
             last_game = sel
     except KeyboardInterrupt:
         print('', end='')
-    games.library.play_vid.read_video()
     print('segfault noob\n')
 
 if __name__ == '__main__':

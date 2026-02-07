@@ -32,7 +32,6 @@ window.configure(cursor="none")
 
 images = {}
 images['background'] = PhotoImage(file="games/pong/pong.png")
-images['pied'] = PhotoImage(file="games/pong/panard_resized_w2.png")
 
 background.create_image(0, 0, anchor=NW, image=images['background'])
 
@@ -62,20 +61,11 @@ score_J2 = 0
 use_image_j1 = (randint(1, 10) == 1)
 use_image_j2 = (randint(1, 10) == 1)
 
-if use_image_j1:
-    background.joueur1_image = images['pied']
-    joueur1 = background.create_image(coords1[0]+width/2, coords1[1]+height/2,
-                                      anchor=CENTER, image=background.joueur1_image)
-else:
-    joueur1 = background.create_rectangle(coords1[0], coords1[1],
+
+joueur1 = background.create_rectangle(coords1[0], coords1[1],
                                           coords1[0]+width, coords1[1]+height, fill="white")
 
-if use_image_j2:
-    background.joueur2_image = images['pied']
-    joueur2 = background.create_image(coords2[0]+width/2, coords2[1]+height/2,
-                                      anchor=CENTER, image=background.joueur2_image)
-else:
-    joueur2 = background.create_rectangle(coords2[0], coords2[1],
+joueur2 = background.create_rectangle(coords2[0], coords2[1],
                                           coords2[0]+width, coords2[1]+height, fill="white")
 
 ball = background.create_oval(coords_b[0], coords_b[1],
