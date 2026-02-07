@@ -133,7 +133,6 @@ class Game:
             self.draw()
             self.clock.tick(FPS)
         pygame.quit()
-        sys.exit()
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -237,13 +236,12 @@ class Game:
         self.screen.blit(score_text, (self.game_rect.left + 20, self.game_rect.top + 20))
         reset_text = self.font.render("Press R to Reset | ESC to Quit", True, GREY)
         self.screen.blit(reset_text, (self.game_rect.left + 20, self.game_rect.top + 60))
-
         pygame.display.flip()
 
 def game_loop():
     game = Game()
     game.run()
-    return Game.score * 50;
+    return game.score * 50;
 
 if __name__ == "__main__":
     game_loop()

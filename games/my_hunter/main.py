@@ -3,15 +3,21 @@ from games.my_hunter.game import Game
 
 
 def game_loop_start():
-    return Game(LoopKind.START).run()
+    game = Game(LoopKind.START);
+    game.run()
+    return game.score * 10
 
 
 def game_loop_end():
-    return Game(LoopKind.END).run()
+    game = Game(LoopKind.END);
+    game.run()
+    return game.score * 10
 
 
 def game_loop_full():
-    return Game(LoopKind.FULL).run()
+    game = Game(LoopKind.FULL);
+    game.run()
+    return game.score * 10
 
 
 def game_loop(loop_kind):

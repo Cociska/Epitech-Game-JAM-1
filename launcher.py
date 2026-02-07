@@ -15,26 +15,31 @@ def run_pong_loop(queue):
     from games.pong import game_loop
     result = game_loop()
     queue.put(result)
+    print(result)
 
 def run_basket_loop(queue):
     from games.basket import game_loop
     result = game_loop()
     queue.put(result)
+    print(result)
 
 def run_easy_hunter_loop(queue):
     from games.my_hunter.main import game_loop
     result = game_loop("start")
     queue.put(result)
+    print(result)
 
 def run_hard_hunter_loop(queue):
     from games.my_hunter.main import game_loop
     result = game_loop("end")
     queue.put(result)
+    print(result)
 
 def run_air_hokey_loop(queue):
     from games.air_hockey import game_loop
     result = game_loop()
     queue.put(result)
+    print(result)
 
 def main():
     last_game = None
@@ -56,7 +61,6 @@ def main():
         p.join()
     if not queue.empty():
         score += queue.get()
-    print(score)
     g = [run_pong_loop, run_basket_loop, run_air_hokey_loop, run_hard_hunter_loop]
     for _ in range(4):
         sel = random.choice(g)
@@ -81,7 +85,6 @@ def main():
         # Get the result from the queue
         if not queue.empty():
             score += queue.get()
-        print(score)
         
     print(f'End score: {score}')
 
