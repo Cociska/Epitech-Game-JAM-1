@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import pygame
 import math
-from random import randint, choice
+from random import randint
 import library.screen_glitchs as glitches_module
 
 pygame.init()
@@ -18,6 +18,17 @@ ROUGE = (200, 50, 50)
 VERT = (50, 200, 50)
 GRIS = (40, 44, 52)
 
+try:
+    img_joueur = pygame.image.load("air_hockey/jeremy.jpg").convert_alpha()
+    img_ia = pygame.image.load("air_hockey/paul.jpg").convert_alpha()
+    img_joueur = pygame.transform.scale(img_joueur, (RAYON_MAILLET * 2, RAYON_MAILLET * 2))
+    img_ia = pygame.transform.scale(img_ia, (RAYON_MAILLET * 2, RAYON_MAILLET * 2))
+except:
+    img_joueur = pygame.Surface((RAYON_MAILLET*2, RAYON_MAILLET*2), pygame.SRCALPHA)
+    pygame.draw.circle(img_joueur, VERT, (RAYON_MAILLET, RAYON_MAILLET), RAYON_MAILLET)
+    img_ia = pygame.Surface((RAYON_MAILLET*2, RAYON_MAILLET*2), pygame.SRCALPHA)
+    pygame.draw.circle(img_ia, ROUGE, (RAYON_MAILLET, RAYON_MAILLET), RAYON_MAILLET)
+
 running = True
 game_over = False
 clock = pygame.time.Clock()
@@ -29,13 +40,11 @@ palet_vit = [0, 0]
 score_joueur = 0
 score_ia = 0
 ia_pos = [L // 2, 80]
-
 glitches = []
 
 def random_vec():
     global palet_vit
-    rand = randint(1, 3000)
-    if rand == 1:
+    if randint(1, 3000) == 1:
         palet_vit[0] = randint(-25, 25)
         palet_vit[1] = randint(-25, 25)
 
@@ -97,7 +106,7 @@ while running:
 
         if score_joueur >= 7 or score_ia >= 7: game_over = True
 
-    screen.fill(000)
+    screen.fill((0, 0, 0))
     if randint(0, 20) == 0:
         glitches_module.pgme_glitch(screen, L, H, glitches)
 
@@ -105,16 +114,13 @@ while running:
     for g in glitches[:]:
         if len(g) == 3:
             rect, color, end_time = g
-            if now > end_time:
-                glitches.remove(g)
-            else:
-                pygame.draw.rect(screen, color, rect)
+            if now > end_time: glitches.remove(g)
+            else: pygame.draw.rect(screen, color, rect)
         else:
             x1, y, x2, y, color, end_time = g
-            if now > end_time:
-                glitches.remove(g)
-            else:
-                pygame.draw.line(screen, color, (x1, y), (x2, y))
+            if now > end_time: glitches.remove(g)
+            else: pygame.draw.line(screen, color, (x1, y), (x2, y))
+
     pygame.draw.rect(screen, ROUGE, ((L-BUT_LARGEUR)//2, 0, BUT_LARGEUR, 5))
     pygame.draw.rect(screen, VERT, ((L-BUT_LARGEUR)//2, H-5, BUT_LARGEUR, 5))
     pygame.draw.line(screen, (80, 80, 80), (0, H//2), (L, H//2), 2)
@@ -122,8 +128,8 @@ while running:
 
     if not game_over:
         pygame.draw.circle(screen, BLANC, (int(palet_pos[0]), int(palet_pos[1])), RAYON_PALET)
-        pygame.draw.circle(screen, ROUGE, (int(ia_pos[0]), int(ia_pos[1])), RAYON_MAILLET)
-        pygame.draw.circle(screen, VERT, (int(pos_souris[0]), int(pos_souris[1])), RAYON_MAILLET)
+        screen.blit(img_ia, (int(ia_pos[0]) - RAYON_MAILLET, int(ia_pos[1]) - RAYON_MAILLET))
+        screen.blit(img_joueur, (int(pos_souris[0]) - RAYON_MAILLET, int(pos_souris[1]) - RAYON_MAILLET))
     else:
         txt = big_font.render("GAGNE !" if score_joueur >= 7 else "PERDU...", True, VERT if score_joueur >= 7 else ROUGE)
         screen.blit(txt, (L//2 - txt.get_width()//2, H//2 - 100))
