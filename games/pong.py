@@ -223,10 +223,18 @@ def random_glitch():
     library.screen_glitchs.screen_glitch(800, 800, background, window)
     window.after(randint(200, 500), random_glitch)
 
+def random_vec():
+    global vitesse_hz, vitesse_vt
+    rand = randint(1, 10000)
+    if rand == 1:
+        vitesse_hz = randint(-10, 10)
+        vitesse_vt = randint(-10, 10)
+    window.after(1, random_vec)
 
 
 update_score()
 update_p_positions()
 update_ball_positions()
 random_glitch()
+random_vec()
 window.mainloop()
