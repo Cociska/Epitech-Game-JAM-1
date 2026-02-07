@@ -10,7 +10,7 @@ import pygame
 from tkinter import *
 from random import randint, choice
 import pygame
-import library.screen_glitchs
+import games.library.screen_glitchs
 import time
 
 #####################################################################
@@ -220,7 +220,7 @@ def update_ball_positions():
         window.after(7, update_ball_positions)
 
 def random_glitch():
-    library.screen_glitchs.screen_glitch(800, 800, background, window)
+    games.library.screen_glitchs.screen_glitch(800, 800, background, window)
     window.after(randint(200, 500), random_glitch)
 
 def random_vec():
@@ -232,9 +232,17 @@ def random_vec():
     window.after(1, random_vec)
 
 
-update_score()
-update_p_positions()
-update_ball_positions()
-random_glitch()
-random_vec()
-window.mainloop()
+def game_loop():
+    """Main game loop function that can be called from launcher"""
+    global score_J1, score_J2
+    update_score()
+    update_p_positions()
+    update_ball_positions()
+    random_glitch()
+    random_vec()
+    window.mainloop()
+    return score_J1 * 100  # Return the score when game ends
+
+
+if __name__ == '__main__':
+    game_loop()

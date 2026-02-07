@@ -8,6 +8,8 @@ import subprocess
 import sys
 import random
 import time
+import multiprocessing
+multiprocessing.set_start_method('spawn', force=True)
 
 ROOT = os.path.dirname(__file__)
 GAMES_DIR = os.path.join(ROOT, 'games')
@@ -32,50 +34,45 @@ def detect_backend(path):
         return 'pygame'
     return 'unknown'
 
-def find_games():
-    candidates = []
-    if os.path.isdir(GAMES_DIR):
-        for fn in os.listdir(GAMES_DIR):
-            path = os.path.join(GAMES_DIR, fn)
-            if is_game_file(path):
-                candidates.append(path)
-    return candidates
+def run_game_loop(queue):
+    """Worker function to run game_loop and return result"""
+    from games.pong import game_loop
+    result = game_loop()
+    queue.put(result)
 
 def main():
     last_game = None
-    g = find_games()
+    score = 0
+    g = [run_game_loop, run_game_loop, run_game_loop]
     if not g:
         print('No games found in', GAMES_DIR)
         return
-    try:
-        for _ in range(3):
+    for _ in range(3):
+        sel = random.choice(g)
+        while sel == last_game:
             sel = random.choice(g)
-            while sel == last_game:
-                sel = random.choice(g)
-            backend = detect_backend(sel)
-            duration = random.randint(45, 90) 
-            p = subprocess.Popen([sys.executable, sel])
-            try:
-                ret = p.wait(timeout=duration)
-                break
-            except subprocess.TimeoutExpired:
-
-                try:
-                    p.terminate()
-                except Exception:
-                    pass
-                try:
-                    p.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    try:
-                        p.kill()
-                    except Exception:
-                        pass
+        
+        # Use a Queue to communicate back from subprocess
+        queue = multiprocessing.Queue()
+        p = multiprocessing.Process(target=sel, args=(queue,), name="game_loop")
+        p.start()
+        
+        duration = random.randint(45, 90)
+        elapsed = 0
+        while p.is_alive():
             time.sleep(1)
-            last_game = sel
-    except KeyboardInterrupt:
-        print('', end='')
-    print('segfault noob\n')
+            elapsed += 1
+            if elapsed == duration:
+                break
+
+        if p.is_alive():
+            p.terminate()
+            p.join()
+        # Get the result from the queue
+        if not queue.empty():
+            score += queue.get()
+        
+    print(f'End score: {score}')
 
 if __name__ == '__main__':
     main()
