@@ -8,6 +8,11 @@ import time
 from random import randint
 import sys
 import pygame
+from tkinter import *
+from random import randint, choice
+import pygame
+import games.library.screen_glitchs
+import time
 
 
 class FPSCounter:
@@ -31,25 +36,20 @@ class FPSCounter:
 #                             WINDOW
 
 #####################################################################
+
 pygame.mixer.init()
-wall = pygame.mixer.Sound("wall.ogg")
-paddle = pygame.mixer.Sound("paddle.ogg")
-score = pygame.mixer.Sound("score.ogg")
+wall = pygame.mixer.Sound("games/pong/wall.ogg")
+paddle = pygame.mixer.Sound("games/pong/paddle.ogg")
+score_snd = pygame.mixer.Sound("games/pong/score.ogg")
 window = Tk()
 window.title("PONG")
 window.attributes('-fullscreen', True)
 window.configure(bg="black")
-
-#####################################################################
-
-#                             PHOTO
-
-#####################################################################
-
-photo = PhotoImage(file="pong.png")
-background = Canvas(window, width = 800, height = 800)
+window.geometry("800x800")
+window.resizable(False, False)
+background = Canvas(window, width=800, height=800)
+background.pack()
 window.configure(cursor="none")
-background.create_image(0, 0, anchor = NW, image = photo)
 
 #####################################################################
 
@@ -124,41 +124,11 @@ def update_p_positions():
     background.coords(joueur2, coords2[0], coords2[1], coords2[0] + width, coords2[1] + height)
     window.after(10, update_p_positions)
 
-#####################################################################
+def on_mouse_move(event):
+    y = event.y - height/2
+    coords1[1] = max(0, min(800 - height, y))
 
-#                          KEYS STATE
-
-######################################################################
-
-def on_key_press(event):
-    if event.keysym == "z":
-        move_j1['up'] = True
-    elif event.keysym == "s":
-        move_j1['down'] = True
-    elif event.keysym == "Up":
-        move_j2['up'] = True
-    elif event.keysym == "Down":
-        move_j2['down'] = True
-
-def on_key_release(event):
-    if event.keysym == "z":
-        move_j1['up'] = False
-    elif event.keysym == "s":
-        move_j1['down'] = False
-    elif event.keysym == "Up":
-        move_j2['up'] = False
-    elif event.keysym == "Down":
-        move_j2['down'] = False
-
-######################################################################
-
-#                        KEY BINDINGS
-
-######################################################################
-
-background.bind("<KeyPress>", on_key_press)
-background.bind("<KeyRelease>", on_key_release)
-background.focus_set()
+background.bind("<Motion>", on_mouse_move)
 
 #####################################################################
 
@@ -252,14 +222,12 @@ def update_ball_positions():
     # But pour le joueur 1
     if coords_b[0] >= 800 - b_width:
         score_J1 += 1
-        score.play()
         coords_b = [387, 375]
         vitesse_vt = 0
         vitesse_hz = -3 if vitesse_hz < 0 else 3
     # But pour le joueur 2
     elif coords_b[0] <= 0:
         score_J2 += 1
-        score.play()
         coords_b = [387, 375]
         vitesse_vt = 0
         vitesse_hz = -3 if vitesse_hz < 0 else 3
@@ -267,6 +235,10 @@ def update_ball_positions():
     if score_J1 != 15 and score_J2 != 15:
         fps_counter.update()
         window.after(7, update_ball_positions)
+
+def random_glitch():
+    games.library.screen_glitchs.screen_glitch(800, 800, background, window)
+    window.after(randint(500, 3000), random_glitch)
 
 
 

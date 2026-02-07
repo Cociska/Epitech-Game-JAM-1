@@ -48,7 +48,7 @@ def main():
         print('No games found in', GAMES_DIR)
         return
     try:
-        for _ in range(10):
+        for _ in range(3):
             sel = random.choice(g)
             while sel == last_game:
                 sel = random.choice(g)
