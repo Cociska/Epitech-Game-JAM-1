@@ -24,11 +24,6 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 40)
 big_font = pygame.font.SysFont("Arial", 80)
 
-pygame.mixer.init()
-attroupement = pygame.mixer.Sound("games/audio/Attroupement.mp3")
-man = pygame.mixer.Sound("games/audio/man.mp3")
-shipost = [attroupement, man]
-
 palet_pos = [L // 2, H // 2]
 palet_vit = [0, 0]
 score_joueur = 0
@@ -57,8 +52,8 @@ while running:
         if palet_pos[1] < H // 2:
             cible_x, cible_y = palet_pos[0], palet_pos[1]
 
-        ia_pos[0] += (cible_x - ia_pos[0]) * 0.12
-        ia_pos[1] += (cible_y - ia_pos[1]) * 0.12
+        ia_pos[0] += (cible_x - ia_pos[0]) * 0.06
+        ia_pos[1] += (cible_y - ia_pos[1]) * 0.06
         ia_pos[0] = max(RAYON_MAILLET, min(L - RAYON_MAILLET, ia_pos[0]))
         ia_pos[1] = max(RAYON_MAILLET, min(H // 2 - RAYON_MAILLET, ia_pos[1]))
 
@@ -130,11 +125,5 @@ while running:
 
     pygame.display.flip()
     clock.tick(60)
-
-    if randint(1, 10000) < 10 and randint(1, 5) != 5:
-        choice(shipost).play()
-    elif randint(1, 10000) < 10:
-        for _ in range(randint(2, 10)):
-            choice(shipost).play()
 
 pygame.quit()
