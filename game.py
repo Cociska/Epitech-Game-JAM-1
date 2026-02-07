@@ -50,6 +50,9 @@ window.resizable(False, False)
 background = Canvas(window, width=800, height=800)
 background.pack()
 window.configure(cursor="none")
+images = {}
+images['background'] = PhotoImage(file="games/pong/pong.png")
+background.create_image(0, 0, anchor=NW, image=images['background'])
 
 #####################################################################
 
@@ -93,9 +96,9 @@ def manage_bot(coords):
     bot_center = coords[1] + height / 2
     ball_center = coords_b[1]
     if ball_center < bot_center - tolerance and coords[1] > 0:
-        coords[1] -= 7
+        coords[1] -= 5
     elif ball_center > bot_center + tolerance and coords[1] < 800 - height:
-        coords[1] += 7
+        coords[1] += 5
 
 
 
@@ -165,12 +168,12 @@ def update_score():
 
 def change_speed(vitesse_hz):
     if (vitesse_hz < 0):
-        if (vitesse_hz <= -25):
+        if (vitesse_hz >= -15):
             return (vitesse_hz - 0.25)
         else:
             return (vitesse_hz)
     elif (vitesse_hz > 0):
-        if (vitesse_hz >= 25):
+        if (vitesse_hz <= 15):
             return (vitesse_hz + 0.25)
         else:
             return (vitesse_hz)
