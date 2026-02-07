@@ -3,11 +3,15 @@
 import pygame
 from sys import exit
 from os import environ
-from random import randint
+from random import randint, choice
 from turtle import screensize
 from screeninfo import get_monitors
-
 pygame.init()
+pygame.mixer.init()
+attroupement = pygame.mixer.Sound("games/audio/Attroupement.mp3")
+man = pygame.mixer.Sound("games/audio/man.mp3")
+shipost = [attroupement, man]
+
 if randint(1, 10) == 5:
     screen_size = screensize()
     x = randint(0, screen_size[0])
@@ -19,7 +23,7 @@ else:
 environ['SDL_VIDEO_WINDOW_POS'] = "%d,%d" % (x,y)
 WIDTH, HEIGHT = 590, 787
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("panar")
+pygame.display.set_caption("derrière toi")
 clock = pygame.time.Clock()
 image = pygame.image.load("games/panar/panar.webp").convert_alpha()
 orig_width, orig_height = image.get_size()
@@ -41,5 +45,10 @@ while running:
     screen.blit(zoomed_image, (x, y))
     pygame.display.flip()
     clock.tick(60)
+    if randint(1, 1000) < 10 and randint(1, 5) != 5:
+        choice(shipost).play()
+    elif randint(1, 1000) < 10:
+        for _ in range(randint(2, 10)):
+            choice(shipost).play()
 pygame.quit()
 exit()

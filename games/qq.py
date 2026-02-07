@@ -1,36 +1,21 @@
-#!/usr/bin/env python3
-
 import tkinter as tk
-from random import randint
-from turtle import screensize
-from screeninfo import get_monitors
+from random import randint, choice
+import library.screen_glitchs
+import pygame
 
-#####################################################################
-
-#                             WINDOW
-
-#####################################################################
-
-if randint(1, 10) == 5:
-    screen_size = screensize()
-    x = randint(0, screen_size[0])
-    y = randint(0, screen_size[1])
-else:
-    monitor = get_monitors()[0]
-    x = randint(0, monitor.width - 590)
-    y = randint(0, monitor.height - 787)
 root = tk.Tk()
-root.title("QQ")
-root.geometry(f"590x787+{x}+{y}")
+root.geometry("590x787")
+root.title("regarde sous ton lit avant de dormir")
 root.configure(bg="black")
 root.resizable(False, False)
 
-#####################################################################
+# Sons
+pygame.mixer.init()
+attroupement = pygame.mixer.Sound("games/audio/Attroupement.mp3")
+man = pygame.mixer.Sound("games/audio/man.mp3")
+shipost = [attroupement, man]
 
-#                             PHOTOS
-
-#####################################################################
-
+# Images
 image_files = [
     "games/qq/1.png",
     "games/qq/2.png",
@@ -41,15 +26,30 @@ image_files = [
 
 images = [tk.PhotoImage(file=f) for f in image_files]
 
+# Label pour le slideshow
 label = tk.Label(root)
 label.pack(expand=True)
 
-index = 0
+# Références pour éviter le GC
+label.image_refs = images
+label.current_index = 0  # <- stocke l'index directement sur le label
 
+Canvas = tk.Canvas(root, width=590, height=787)
 def slideshow():
-    global index
-    label.config(image=images[index])
-    index = (index + 1) % len(images)
+    # Mettre l'image courante
+    label.config(image=images[label.current_index])
+    label.image = images[label.current_index]  # garde la référence
+
+    # Passer à l'image suivante
+    label.current_index = (label.current_index + 1) % len(images)
+
+    # Glitch
+    library.screen_glitchs.screen_glitch(590, 787, Canvas, root)
+
+    # Sons très rares
+    if randint(1, 50000) < 10:
+        choice(shipost).play()
+
     root.after(2000, slideshow)
 
 slideshow()

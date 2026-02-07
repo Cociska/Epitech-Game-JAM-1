@@ -8,6 +8,7 @@ import subprocess
 import sys
 import random
 import time
+import games.library.play_vid
 
 ROOT = os.path.dirname(__file__)
 GAMES_DIR = os.path.join(ROOT, 'games')
@@ -43,18 +44,17 @@ def find_games():
 
 def main():
     last_game = None
-    games = find_games()
-    if not games:
+    g = find_games()
+    if not g:
         print('No games found in', GAMES_DIR)
         return
     try:
         for _ in range(10):
-            sel = random.choice(games)
+            sel = random.choice(g)
             while sel == last_game:
-                sel = random.choice(games)
+                sel = random.choice(g)
             backend = detect_backend(sel)
-            duration = random.randint(45, 90)
-            print(f"Launching {os.path.relpath(sel, ROOT)} ({backend}) for {duration}s")
+            duration = random.randint(45, 90) 
             p = subprocess.Popen([sys.executable, sel])
             try:
                 ret = p.wait(timeout=duration)
@@ -75,7 +75,9 @@ def main():
             time.sleep(1)
             last_game = sel
     except KeyboardInterrupt:
-        print('\nLauncher interrupted by user. Exiting.')
+        print('', end='')
+    games.library.play_vid.read_video()
+    print('segfault noob\n')
 
 if __name__ == '__main__':
     main()
