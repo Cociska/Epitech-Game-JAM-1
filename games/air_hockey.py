@@ -32,6 +32,13 @@ ia_pos = [L // 2, 80]
 
 glitches = []
 
+def random_vec():
+    global palet_vit
+    rand = randint(1, 3000)
+    if rand == 1:
+        palet_vit[0] = randint(-25, 25)
+        palet_vit[1] = randint(-25, 25)
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -52,8 +59,8 @@ while running:
         if palet_pos[1] < H // 2:
             cible_x, cible_y = palet_pos[0], palet_pos[1]
 
-        ia_pos[0] += (cible_x - ia_pos[0]) * 0.06
-        ia_pos[1] += (cible_y - ia_pos[1]) * 0.06
+        ia_pos[0] += (cible_x - ia_pos[0]) * 0.05
+        ia_pos[1] += (cible_y - ia_pos[1]) * 0.05
         ia_pos[0] = max(RAYON_MAILLET, min(L - RAYON_MAILLET, ia_pos[0]))
         ia_pos[1] = max(RAYON_MAILLET, min(H // 2 - RAYON_MAILLET, ia_pos[1]))
 
@@ -125,5 +132,6 @@ while running:
 
     pygame.display.flip()
     clock.tick(60)
+    random_vec()
 
 pygame.quit()
