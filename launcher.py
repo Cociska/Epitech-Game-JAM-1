@@ -82,6 +82,7 @@ def main():
             score += queue.get()
         
     print(f'End score: {score}')
+    print("Memory access violation\n", os.getpid(), ": Segmentation fault (core failed to dumped)")
 
 if __name__ == '__main__':
     main()
